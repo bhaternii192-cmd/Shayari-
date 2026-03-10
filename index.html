@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Hello, World!</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+      <h1 class="title"> Maidamjee😁</h1>
+      <p id="currentTime"></p>
+      <script src="script.js"></script>
+  </body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise for My Queen</title>
+    <style>
+        :root {
+            --primary-pink: #ff4d6d;
+            --soft-pink: #fff0f3;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: var(--soft-pink);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #header {
+            position: fixed;
+            top: 20px;
+            color: var(--primary-pink);
+        }
+
+        #counter {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff4d6d;
+            margin-bottom: 10px;
+        }
+
+        #message-display {
+            height: 60px;
+            margin: 20px;
+            color: #c9184a;
+            font-style: italic;
+            font-size: 1.2rem;
+            max-width: 80%;
+        }
+
+        /* The Box Container */
+        #box-container {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            z-index: 10;
+        }
+
+        .box-emoji {
+            font-size: 80px;
+            user-select: none;
+        }
+
+        /* The Final Shayari Reveal */
+        #final-surprise {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 90%;
+            border: 2px solid var(--primary-pink);
+            animation: fadeIn 2s;
+        }
+
+        .shayari {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            color: #590d22;
+            white-space: pre-line;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .heart {
+            position: fixed;
+            font-size: 20px;
+            color: var(--primary-pink);
+            animation: float 3s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="header">
+        <h1>To My Beautiful Wife 💖</h1>
+        <p>You have to catch the box 100 times to see my heart!</p>
+        <div id="counter">Clicks: 0 / 100</div>
+    </div>
+
+    <div id="message-display">Wait... don't let it escape!</div>
+
+    <div id="box-container" onclick="handleBoxClick()">
+        <div class="box-emoji">🎁</div>
+    </div>
+
+    <div id="final-surprise">
+        <h2>🌹 My Dearest Wife 🌹</h2>
+        <div class="shayari" id="shayari-text">
+            "काश तू चाँद में सितारा होता आसमान में आशियाना सिर्फ हमारा होता, लोग तुझे देखते
+मगर दूर से 
+तुझे पास से देखने का हक सिर्फ हमारा होता.🌷 ❤️
+        </div>
+        <div style="font-size: 50px; margin-top: 20px;">💍👩‍❤️‍👨✨</div>
+    </div>
+
+    <script>
+        let clickCount = 0;
+        const box = document.getElementById('box-container');
+        const counter = document.getElementById('counter');
+        const messageDisplay = document.getElementById('message-display');
+        const finalSurprise = document.getElementById('final-surprise');
+        const header = document.getElementById('header');
+
+        const lines = [
+            "You are my sunshine!", "Every beat of my heart is for you.", "My life is better with you.",
+            "You are my queen.", "I love your smile.", "You are my soulmate.", "Forever isn't long enough.",
+            "You are my favorite person.", "Your eyes are like stars.", "I am so lucky to have you.",
+            "You complete me.", "My love for you grows every day.", "You're the most beautiful woman.",
+            "Home is wherever you are.", "You're my dream come true.", "I cherish every moment with you.",
+            "Your love is my greatest treasure.", "Thank you for being mine.", "I adore you.",
+            "You're my everything.", "My heart belongs to you.", "You are pure magic.",
+            "Life is beautiful because of you.", "You are my world.", "I'm obsessed with you.",
+            "You're my better half.", "I love you to the moon and back.", "You make me a better man.",
+            "Your laugh is my favorite sound.", "I'll hold your hand forever.", "You're my princess.",
+            "I'm yours, always.", "No one makes me happy like you do.", "You're my daily inspiration.",
+            "You're the peace in my chaos.", "I fall for you every single day.", "You're simply irresistible.",
+            "I love you more than words can say.", "My heart skips a beat for you.", "You're my one and only.",
+            "You're the melody of my life.", "I'm so proud of you.", "You're my strength.",
+            "Thinking of you makes me smile.", "You're the light of my life.", "I crave your touch.",
+            "You're my sanctuary.", "I'll love you for a thousand years.", "You're my destiny.",
+            "I'm crazy about you.", "You're the reason I wake up happy.", "You're my heartbeat.",
+            "Everything I do, I do for you.", "You're my greatest adventure.", "I'm captivated by you.",
+            "You're my sunshine on a rainy day.", "My love for you is eternal.", "You're my paradise.",
+            "I'm so grateful for us.", "You're the star of my life.", "I'll always be by your side.",
+            "You're my fairy tale.", "You're my ultimate joy.", "I love you more than pizza!",
+            "You're the sugar in my coffee.", "You're my guiding light.", "I'm blessed to be your husband.",
+            "You're my heart's desire.", "I promise to love you always.", "You're my lady love.",
+            "I'm addicted to your love.", "You're my miracle.", "I'll never let you go.",
+            "You're my favorite thought.", "I love you without limits.", "You're my best friend.",
+            "You're the love of my life.", "I'm head over heels for you.", "You're my shining armor.",
+            "I can't imagine life without you.", "You're my sweet angel.", "I love you endlessly.",
+            "You're my queen of hearts.", "I'm so in love with you.", "You're my safe harbor.",
+            "You're my beautiful blossom.", "I'll protect you forever.", "You're my soul's twin.",
+            "I love your kind heart.", "You're my everything and more.", "I'm yours completely.",
+            "You're my favorite view.", "I love our life together.", "You're my greatest gift.",
+            "I'll love you until the end of time.", "You're my forever Valentine.", "You're simply perfect.",
+            "I love you, my beautiful wife!", "One more click to go!", "Surprise incoming!"
+        ];
+
+        function moveBox() {
+            const x = Math.random() * (window.innerWidth - 120);
+            const y = Math.random() * (window.innerHeight - 120);
+            box.style.left = `${x}px`;
+            box.style.top = `${y}px`;
+        }
+
+        // Move box initially
+        moveBox();
+
+        function handleBoxClick() {
+            clickCount++;
+            
+            if (clickCount < 100) {
+                counter.innerText = `Clicks: ${clickCount} / 100`;
+                messageDisplay.innerText = lines[clickCount % lines.length];
+                moveBox();
+                createHeart();
+            } else {
+                openBox();
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 3000);
+        }
+
+        function openBox() {
+            box.style.display = 'none';
+            header.style.display = 'none';
+            messageDisplay.style.display = 'none';
+            finalSurprise.style.display = 'block';
+            
+            // Continuous hearts
+            setInterval(createHeart, 300);
+        }
+    </script>
+</body>
+</html>
